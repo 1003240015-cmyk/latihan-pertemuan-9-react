@@ -1,0 +1,42 @@
+<html>
+<body>
+  <div id="app"></div>
+
+  <!-- React, ReactDOM & Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Script React -->
+  <script type="text/babel">
+    const phoneData = [
+  { name: "iPhone X", price: 10000000, discount: 50 },
+  { name: "Vivo XYZ", price: 10000000, discount: 0 }
+];
+
+function Product({ name, price, discount }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      {discount > 0 && <p><s>Rp {price}</s> Diskon {discount}%</p>}
+      <p><b>Rp {price - price * (discount / 100)}</b></p>
+      <hr />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      {phoneData.map((phone, i) => (
+        <Product key={i} {...phone} />
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App />);
+
+  </script>
+</body>
+</html>

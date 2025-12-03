@@ -1,0 +1,35 @@
+<html>
+<body>
+  <div id="app"></div>
+
+  <!-- React & Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tempat kode React -->
+  <script type="text/babel">
+
+  function Header() {
+  return <h1>Belajar React Components</h1>;
+}
+
+function Content() {
+  return <p> cihuuy Ini paragraf dari komponen child.</p>;
+}
+
+function App() {
+  return (
+    <div>
+      <Header />
+      <Content />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App />);
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<html>
+<body>
+  <div id="app"></div>
+
+  <!-- React & Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tempat kode React -->
+  <script type="text/babel">
+
+  function Product({ name, price }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>Rp {price}</p>
+      <hr />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Product name="iPhone X" price="10000000" />
+      <Product name="Samsung S22" price="9000000" />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App />);
+
+
+  </script>
+</body>
+</html>
